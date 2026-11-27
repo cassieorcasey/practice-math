@@ -1,38 +1,26 @@
 # practice-math
 
-A Claude skill for math practice. It guides you through a problem one step per turn and never hands over the answer up front, so you do the work and actually learn the method.
+A Claude skill for math practice that gives one hint or step per turn instead of the answer, so you work through the method yourself.
 
-Also available in Indonesian: [`latihan-matematika`](latihan-matematika/SKILL.md).
+Also in Indonesian: [`latihan-matematika`](latihan-matematika/SKILL.md).
 
-## What it does
-
-- Holds back the answer. Each turn gives one hint or one step, then waits for you.
-- Follows Pólya's four stages from *How to Solve It*: understand the problem, devise a plan, carry it out, look back.
-- Recomputes every step you send before calling it right or wrong.
-- Points to your mistakes with a three-rung hint ladder (where, what kind, exactly which part) and lets you fix them yourself.
-- Adapts to the problem type: calculations, proofs, word problems, combinatorics and probability.
-- Writes practice problems on request, solving them first so the answer is guaranteed to be correct.
-- Closes each problem with a short concept summary and a next problem at the right difficulty.
-
-It covers every topic from high school through university and writes all math in LaTeX.
-
-## Repository layout
+## Example
 
 ```
-practice-math/SKILL.md        English skill
-latihan-matematika/SKILL.md   Indonesian skill (Bahasa Indonesia)
-EXAMPLES.md                   Example sessions
-problems/PROBLEMS.md          36 practice problems in six topics
-problems/ANSWERS.md           Answer key
+User: Solve 2x + 6 = 14.
+AI:   Let's work through it together. The goal is to isolate x.
+      What should happen to the +6 on the left side first?
 ```
 
-Install one of the two skills, not both. They contain the same rules.
+[EXAMPLES.md](EXAMPLES.md) has seven example sessions, including a calculation with a mistake, a proof by induction and a word problem. [problems/PROBLEMS.md](problems/PROBLEMS.md) has 36 practice problems in six topics, with an [answer key](problems/ANSWERS.md).
 
 ## Install
 
-**Claude apps (web, desktop, mobile).** Zip the skill folder (`practice-math/` or `latihan-matematika/`) and upload it as a custom skill in Claude's settings.
+Install one of the two skills, not both. They contain the same rules.
 
-**Claude Code.** Copy the folder into your personal skills directory, or into `.claude/skills/` inside a project:
+**Claude apps.** Zip the `practice-math/` or `latihan-matematika/` folder and upload it as a custom skill in Claude's settings.
+
+**Claude Code.** Copy the folder into your skills directory:
 
 ```bash
 git clone https://github.com/cassieorcasey/practice-math.git
@@ -42,20 +30,16 @@ cp -r practice-math/practice-math ~/.claude/skills/
 
 The folder name must match the `name` field in its `SKILL.md`.
 
-## Use
+## Design decisions
 
-Ask Claude to practice math, paste a problem, or ask for a practice problem on a topic and difficulty. Send your steps one at a time and the skill checks each one.
+- **Recompute before judging.** The skill is told to redo each of your steps before calling it right or wrong, because approving plausible-looking work teaches wrong methods.
+- **Hints in three rungs.** A mistake is located first, then named by type, then pinpointed. You make the fix.
+- **Pólya's four stages** from *How to Solve It*: understand, plan, carry out, look back.
 
-To reveal the full solution after at least one attempt, type:
+## Limitations
 
-| Skill | Phrases |
-| --- | --- |
-| `practice-math` | `show solution`, `I give up` |
-| `latihan-matematika` | `buka solusi`, `menyerah` |
-
-See [EXAMPLES.md](EXAMPLES.md) for seven full sessions, including a calculation with a mistake, a proof by induction, a word problem, and revealing a solution.
-
-Need something to practice on? [problems/PROBLEMS.md](problems/PROBLEMS.md) has 36 problems in algebra, discrete math, calculus, probability and statistics, linear algebra, and geometry, at three difficulty levels. Paste one into Claude and work through it. The answers are in [problems/ANSWERS.md](problems/ANSWERS.md).
+- These are instructions to a language model, so it can still make arithmetic mistakes or break a rule. There are no automated tests.
+- To see a full solution, type `show solution` or `I give up` (Indonesian: `buka solusi` or `menyerah`) after at least one attempt.
 
 ## License
 
